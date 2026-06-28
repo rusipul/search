@@ -22,7 +22,7 @@ def build_prompt(topic: dict, days: int, company_profile: str) -> str:
 
 
 def _extract_json_array(text: str) -> str | None:
-    fence = re.search(r"```(?:json)?\s*(\[.*?\])\s*```", text, re.DOTALL)
+    fence = re.search(r"```(?:json)?\s*(\[.*\])\s*```", text, re.DOTALL)
     if fence:
         return fence.group(1)
     start = text.find("[")

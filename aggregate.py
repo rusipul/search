@@ -8,9 +8,10 @@ def dedupe(items: list[NewsItem]) -> list[NewsItem]:
     result = []
     for item in items:
         key = item.url.strip().lower()
-        if key in seen:
+        if key and key in seen:
             continue
-        seen.add(key)
+        if key:
+            seen.add(key)
         result.append(item)
     return result
 

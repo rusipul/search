@@ -1,4 +1,7 @@
+import os
 from models import NewsItem
+
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 COMPANY_PROFILE = (
     "다믈파워반도체는 차량용 전력 반도체 전문 팹리스 기업이다. "
@@ -37,4 +40,4 @@ MOCK_ITEMS = [
 
 
 def output_path(today: str) -> str:
-    return f"output/search_report_{today}.xlsx"
+    return os.path.join(_BASE_DIR, "output", f"search_report_{today}.xlsx")

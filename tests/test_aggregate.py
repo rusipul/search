@@ -27,3 +27,9 @@ def test_sort_by_category_then_relevance():
     assert [(i.category, i.relevance) for i in result] == [
         ("A", "상"), ("A", "하"), ("B", "상"),
     ]
+
+
+def test_dedupe_keeps_multiple_blank_url_items():
+    items = [_item("", title="a"), _item("", title="b"), _item("https://x/1", title="c")]
+    result = dedupe(items)
+    assert [i.title for i in result] == ["a", "b", "c"]

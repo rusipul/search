@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from typing import ClassVar
 
 
 @dataclass
@@ -12,7 +13,7 @@ class NewsItem:
     relevance: str
     keywords: list[str] = field(default_factory=list)
 
-    COLUMNS = ["카테고리", "제목", "출처", "날짜", "관련도", "요약", "키워드", "URL"]
+    COLUMNS: ClassVar[list[str]] = ["카테고리", "제목", "출처", "날짜", "관련도", "요약", "키워드", "URL"]
 
     def to_row(self) -> list[str]:
         return [
