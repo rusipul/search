@@ -2,6 +2,9 @@ import json
 import re
 from models import NewsItem
 
+MODEL = "claude-opus-4-8"
+WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 5}
+
 
 def build_prompt(topic: dict, days: int, company_profile: str) -> str:
     return (
@@ -52,3 +55,28 @@ def parse_response(text: str, category: str) -> list[NewsItem]:
             keywords=obj.get("keywords", []) or [],
         ))
     return items
+
+
+def _collect_text(message) -> str:
+    parts = []
+    for block in message.content:
+        if getattr(block, "type", None) == "text":
+            parts.append(block.text)
+    return "\n".join(parts)
+
+
+def search(topic: dict, client, days: int, company_profile: str) -> list[NewsItem]:
+    prompt = build_prompt(topic, days, company_profile)
+    try:
+        with client.messages.stream(
+            model=MODEL,
+            max_tokens=8000,
+            thinking={"type": "adaptive"},
+            tools=[WEB_SEARCH_TOOL],
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            message = stream.get_final_message()
+    except Exception as exc:
+        print(f"[경고] '{topic['category']}' 검색 실패: {exc}")
+        return []
+    return parse_response(_collect_text(message), topic["category"])
